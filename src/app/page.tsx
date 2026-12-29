@@ -1,4 +1,7 @@
 import Link from "next/link";
+import { Lifecycle } from "@/components/lifecycle";
+import { Approach } from "@/components/approach";
+import { Work } from "@/components/work";
 import { site } from "@/lib/site";
 
 export const metadata = { alternates: { canonical: "/" } };
@@ -29,8 +32,10 @@ export default function Home() {
             <p className="mt-8 text-sm text-muted">Open to opportunities</p>
           )}
         </div>
+        <Lifecycle />
       </section>
-      <section id="work" className="shell border-t border-line py-20" />
+      <Work />
+      <Approach />
     </>
   );
 }

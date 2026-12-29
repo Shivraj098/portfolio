@@ -1,0 +1,37 @@
+{
+  "realtime-canvas": {
+    "path": "shared/src/reconcile.ts",
+    "code": "    case \"update_shape\": {\n      const existing = getShape(state, op.shapeId);\n      if (!existing || isDeleted(existing)) return state; // unknown or deleted shape - drop\n      const applied: Partial<ShapeFields> = {};\n      const lastHlc = { ...existing.lastHlc };\n      let changed = false;\n      for (const key of SHAPE_FIELD_KEYS) {\n        const value = op.changes[key];\n        if (value === undefined) continue;\n        // The actual conflict resolution, per field: only apply if this op's\n        // HLC is causally later than the last write to this exact field.\n        if (compareHlc(op.hlc, existing.lastHlc[key]) <= 0) continue;\n        (applied as Record<string, unknown>)[key] = value;\n        lastHlc[key] = op.hlc;\n        changed = true;\n      }\n      if (!changed) return state;\n      return { ...state, [op.shapeId]: { ...existing, ...applied, lastHlc } };",
+    "url": "https://github.com/Shivraj098/Realtime-Canvas/blob/40af655c7a6b1ad29804ef34a364063bc77024da/shared/src/reconcile.ts#L78-L95"
+  },
+  "authstack": {
+    "path": "server/src/services/auth.service.ts",
+    "code": "    // A token already revoked before this request was inspected is a replay.\n    // A concurrent rotation that loses the conditional update below is\n    // handled separately and does not revoke every other session.\n    if (tokenRecord.revokedAt !== null) {\n      await this.revokeSessionsForRefreshSecurityEvent(\n        tokenRecord.userId,\n        'REFRESH_TOKEN_REUSE_DETECTED',\n        'revoked_refresh_token_reused',\n        meta\n      )\n\n      throw new AuthenticationError(\n        'Session invalidated due to suspicious activity. Please sign in again.'\n      )\n    }",
+    "url": "https://github.com/Shivraj098/AuthStack/blob/69e5447cc2b69a614929f12b17768d5d759d01d2/server/src/services/auth.service.ts#L595-L609"
+  },
+  "inferrio": {
+    "path": "src/lib/engine/analyze.ts",
+    "code": "      const targetPricing = getPricing(m.id);\n      // A route is useful only if the smaller model is cheaper for the assumed\n      // easy share. The remaining requests continue on the current model.\n      if (standardCost(targetPricing, easyTraffic) >= currentEasyCost - EPS) continue;\n\n      const easyStages = costStages(targetPricing, easyTraffic);\n      const totalAfterBatch = easyStages.afterBatch + currentRestStages.afterBatch;",
+    "url": "https://github.com/Shivraj098/Inferrio/blob/dc52d53d9fea7e7603b52c60ecfe949e9dd2d548/src/lib/engine/analyze.ts#L179-L185"
+  },
+  "realtime-canvas-more": {
+    "path": "server/src/op-log.ts",
+    "code": "    // Check-for-duplicate, read the next seq, and insert as one atomic\n    // unit, so the sequence can never be handed out twice.\n    this.appendTx = this.db.transaction((roomId: string, op: Op): AppendResult => {\n      const existing = this.find(roomId, op.opId);\n      if (existing) {\n        return { status: \"duplicate\", ...existing };\n      }\n      const seq = this.latestSeq(roomId) + 1;\n      this.insertStmt.run({ roomId, seq, opId: op.opId, opJson: JSON.stringify(op) });\n      return { status: \"appended\", seq };\n    });",
+    "url": "https://github.com/Shivraj098/Realtime-Canvas/blob/40af655c7a6b1ad29804ef34a364063bc77024da/server/src/op-log.ts#L114-L124"
+  },
+  "authstack-more": {
+    "path": "server/src/services/oauth.service.ts",
+    "code": "function generateCodeVerifier(): string {\n  // 43-128 chars of URL-safe random bytes \u2014 RFC 7636 requirement\n  return crypto.randomBytes(32).toString('base64url')\n}\n\nfunction generateCodeChallenge(verifier: string): string {\n  // S256 method: SHA-256 hash of the verifier, base64url encoded\n  return crypto.createHash('sha256').update(verifier).digest('base64url')\n}",
+    "url": "https://github.com/Shivraj098/AuthStack/blob/69e5447cc2b69a614929f12b17768d5d759d01d2/server/src/services/oauth.service.ts#L57-L65"
+  },
+  "inferrio-more": {
+    "path": "src/lib/intake/run-intake.ts",
+    "code": "export async function runIntake(raw: unknown, deps: IntakeDeps): Promise<IntakeResult> {\n  if (typeof raw !== \"string\") throw new IntakeError(\"bad_request\");\n  const description = normaliseDescription(raw);\n  if (description.length === 0) throw new IntakeError(\"empty_input\");\n  if (description.length > MAX_INPUT_CHARS) throw new IntakeError(\"too_long\");\n\n  const admission = deps.admit ? await deps.admit() : undefined;\n\n  let generated: string | GenerateResult;\n  try {\n    generated = await withTimeout((signal) => deps.generate(description, signal), deps.timeoutMs ?? REQUEST_TIMEOUT_MS);\n  } catch (err) {\n    await settleQuietly(admission);\n    throw classifyProviderError(err);\n  }\n  const { text, usage } = typeof generated === \"string\" ? { text: generated, usage: undefined } : generated;\n  await settleQuietly(admission, usage);\n  return parseModelOutput(text, deps.newId ?? (() => crypto.randomUUID()));\n}",
+    "url": "https://github.com/Shivraj098/Inferrio/blob/dc52d53d9fea7e7603b52c60ecfe949e9dd2d548/src/lib/intake/run-intake.ts#L158-L176"
+  },
+  "caygnus": {
+    "path": "packages/server/src/runtime/tail.ts",
+    "code": "export async function* tailRun(\n  deps: TailDeps,\n  runId: string,\n  after: number,\n  signal: AbortSignal,\n): AsyncGenerator<RunEvent, void, undefined> {\n  const { store, notifier } = deps;\n  let sent = after;\n\n  while (!signal.aborted) {\n    const batch = store.readEventsAfter(runId, sent, TAIL_BATCH_SIZE);\n    for (const event of batch) {\n      yield event;\n      sent = event.seq;\n      if (isTerminalEvent(event)) {\n        return;\n      }\n    }\n\n    if (batch.length === 0) {\n      const run = store.getRun(runId);\n      if (!run || run.state !== 'running') {\n        return; // Terminal and fully read: nothing more will ever be appended.\n      }\n      // No `await` between the empty read above and this registration, and the store is\n      // synchronous, so an append cannot slip in between and be missed.\n      await notifier.waitForChange(runId, signal);\n    }\n  }\n}",
+    "url": "https://github.com/Shivraj098/product-engineer-ps/blob/2043d0c3dd617bb578da80c6a15aefa0b4280149/packages/server/src/runtime/tail.ts#L20-L49"
+  }
+}
