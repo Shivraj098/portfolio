@@ -1,0 +1,27 @@
+---
+title: "WebSockets or Server-Sent Events?"
+summary: "Two real-time problems I met, and why they got different answers."
+date: "2026-12-27"
+topic: "Real-time systems"
+featured: true
+status: "published"
+---
+
+Real-time is not one problem. The question I ask first is who needs to talk, and when.
+
+## Both directions, all the time
+
+In Realtime Canvas every participant sends edits and cursor movements while receiving everyone else’s. A WebSocket fits: one connection, traffic both ways.
+
+## Mostly one direction
+
+In the Caygnus challenge the server streams a generated reply. The client only occasionally acts, which an ordinary POST handles. Server-Sent Events fit, with a cursor saying where to resume.
+
+```ts
+// Simplified sketch, not repository code
+const stream = new EventSource(`/runs/${id}/events?after=${lastSeq}`);
+```
+
+## What neither gives you
+
+The transport does not make delivery correct. Both projects still need ordering, storage and a way to recover what was missed.

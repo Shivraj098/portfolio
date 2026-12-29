@@ -1,0 +1,18 @@
+---
+title: "Testing the things that must always be true"
+summary: "Randomised invariant tests find cases that hand-picked examples miss."
+date: "2026-12-27"
+topic: "Testing and reliability"
+featured: true
+status: "published"
+---
+
+An example test checks the inputs you thought of. An invariant test states a rule and throws many inputs at it.
+
+## In a cost estimator
+
+For Inferrio the rules are simple: savings are never negative, and the parts add up to the total. Generated workloads exposed a routing recommendation that looked cheaper only because of a batch discount.
+
+## Choosing invariants
+
+Good ones are easy to state and independent of how the code works. They do not prove the prices are right, only that the arithmetic stays consistent.

@@ -1,0 +1,18 @@
+---
+title: "What a reused refresh token tells you"
+summary: "Rotation is only half of the job: the server has to notice a replay."
+date: "2026-12-27"
+topic: "Backend"
+featured: true
+status: "published"
+---
+
+A signed token proves who issued it, not who is holding it.
+
+## Rotate, then remember
+
+AuthStack issues a new refresh token on each use and records the old one as revoked. If a revoked token comes back, two parties have held it, and the server cannot tell which one is honest. It revokes the sessions.
+
+## The cost
+
+An honest client that retries with an old token is signed out too. I would rather ask someone to sign in again than leave a stolen session alive.

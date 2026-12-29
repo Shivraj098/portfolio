@@ -1,0 +1,86 @@
+[
+  ["p", "Shivraj Singh"],
+  ["p", "Full Stack Developer | React, Next.js, Node.js & TypeScript"],
+  ["p", "Greater Noida, India | rajshivraj5555@gmail.com"],
+  ["p", "linkedin.com/in/shivraj-singh015 | github.com/Shivraj098"],
+  ["h", "Summary"],
+  [
+    "p",
+    "Full-stack developer and 2026 B.Tech (AI & ML) graduate who builds and deploys web applications with React, Next.js, Node.js, and TypeScript, backed by PostgreSQL and MongoDB. Focused on the details that make software reliable: real-time synchronization, authentication and permissions, idempotent APIs, and automated testing. Comfortable owning a feature end to end, from UI to database, and debugging it across the stack."
+  ],
+  ["h", "Technical Skills"],
+  ["li", "Languages: TypeScript, JavaScript (ES6+), SQL"],
+  ["li", "Frontend: React, Next.js (App Router), Tailwind CSS, HTML5, CSS3"],
+  [
+    "li",
+    "Backend and security: Node.js, Express, REST APIs, WebSockets, OAuth 2.0 (PKCE), TOTP MFA, role-based access control, rate limiting, input validation"
+  ],
+  ["li", "Databases and ORMs: PostgreSQL, MongoDB, Redis, SQLite, Prisma, Mongoose"],
+  ["li", "Testing: Vitest, Testing Library, Playwright, Supertest"],
+  ["li", "DevOps and tools: Git, GitHub Actions, Docker, Vercel, Render, Supabase, Postman"],
+  [
+    "li",
+    "AI-assisted development: Claude, ChatGPT, Kiro for codebase exploration, test generation, and debugging; all generated code is reviewed and tested"
+  ],
+  ["h", "Projects"],
+  ["sub", "TaskFlow \u2013 Team collaboration web app"],
+  ["p", "Next.js, React, TypeScript, PostgreSQL, Prisma"],
+  [
+    "li",
+    "Built project and task workflows with team memberships, task assignment, role-aware permissions, and database-backed dashboards in a responsive Next.js interface."
+  ],
+  [
+    "li",
+    "Implemented validated, transaction-safe server-side operations with centralized error handling, and added real-time synchronization across clients."
+  ],
+  [
+    "li",
+    "Tested services, permission rules, and critical user flows with Vitest, Testing Library, and Playwright."
+  ],
+  ["sub", "DealRoom \u2013 Business collaboration platform"],
+  ["p", "React, TypeScript, Node.js, Express, MongoDB, WebSockets"],
+  [
+    "li",
+    "Developed frontend and backend workflows for user connections, private collaboration spaces, information requests, due diligence, and activity tracking."
+  ],
+  [
+    "li",
+    "Implemented REST APIs and persistent real-time messaging with participant authorization, sequence-numbered messages, transactional writes, and idempotent handling of retries."
+  ],
+  ["sub", "AuthStack \u2013 Authentication and admin workflows"],
+  ["p", "React, TypeScript, Node.js, Express, PostgreSQL, Redis"],
+  [
+    "li",
+    "Built end-to-end account workflows: registration, email verification, password recovery, OAuth 2.0 with PKCE, TOTP-based MFA, session management, and role-based access control."
+  ],
+  [
+    "li",
+    "Secured the API with request validation, rate limiting, and audit logging, and covered backend behavior with automated tests."
+  ],
+  ["sub", "Realtime Canvas \u2013 Collaborative web application"],
+  ["p", "React, TypeScript, Node.js, WebSockets, SQLite"],
+  [
+    "li",
+    "Implemented real-time collaboration with server-ordered operations, conflict resolution, durable operation logs, and replay of missed operations after reconnects."
+  ],
+  [
+    "li",
+    "Hardened the server with idempotent operations, heartbeat handling, rate limiting, and graceful shutdown; added automated tests."
+  ],
+  ["h", "Experience"],
+  [
+    "sub",
+    "Backend Engineer Intern \u2013 NIET IIC & AICTE IDEA Lab, Noida Aug 2023 \u2013 Sep 2023"
+  ],
+  [
+    "li",
+    "Developed backend APIs for IoT monitoring, enabling communication between application services and connected devices."
+  ],
+  [
+    "li",
+    "Built sensor-data processing workflows and worked with hardware and software teams to debug integration issues."
+  ],
+  ["h", "Education"],
+  ["sub", "B.Tech in Artificial Intelligence and Machine Learning 2022 \u2013 2026"],
+  ["p", "Noida Institute of Engineering and Technology, Greater Noida"]
+]

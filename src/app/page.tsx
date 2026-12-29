@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { Lifecycle } from "@/components/lifecycle";
 import { Approach } from "@/components/approach";
+import { Contact } from "@/components/contact";
+import { ArticleList, Exploring } from "@/components/notebook";
+import { getArticles } from "@/lib/notebook";
 import { Work } from "@/components/work";
 import { site } from "@/lib/site";
 
@@ -36,6 +39,26 @@ export default function Home() {
       </section>
       <Work />
       <Approach />
+      <section className="shell border-t border-line py-16">
+        <h2 className="font-display text-3xl">About</h2>
+        <p className="mt-4 max-w-2xl text-muted">
+          Building projects is how I made sense of software, and backend work is what made me
+          curious about what happens beneath the interface.
+        </p>
+        <Link href="/about" className="mt-4 inline-block text-accent">
+          More about me
+        </Link>
+      </section>
+      <section className="shell border-t border-line py-16">
+        <h2 className="mb-8 font-display text-3xl">Engineering Notebook</h2>
+        <ArticleList
+          articles={getArticles()
+            .filter((article) => article.featured)
+            .slice(0, 3)}
+        />
+        <Exploring />
+      </section>
+      <Contact />
     </>
   );
 }
